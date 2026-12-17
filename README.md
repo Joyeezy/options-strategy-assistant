@@ -4,6 +4,16 @@
 
 ![期权策略助手首页](assets/homepage-trader-warm.png)
 
+## ETF 期权两日变化核验卡（新：命令行，离线）
+
+输入两个交易日的逐合约 CSV，复算成交量/持仓量 PCR，解释同期限样本 IV 与成交权重各造成多少变化。遇到缺合约、不完整名录或无法比较的报价时标注原因。首版提供沪深 9 个标的的**虚构输入**，不分发真实行情，不改动原策略筛选器。
+
+```sh
+python3 scripts/etf_two_day.py examples/two_day/previous.csv examples/two_day/current.csv --roster examples/two_day/roster.json --sample
+```
+
+[输入字段、校验边界和示例](examples/two_day/README.md) · [查看九张合成示例卡](examples/two_day/cards.md)
+
 ## 为什么这个项目适合开源展示
 
 - 不依赖私有 API、券商账户或实时行情才能运行。
